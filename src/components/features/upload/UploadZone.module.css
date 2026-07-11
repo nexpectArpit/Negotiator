@@ -1,0 +1,154 @@
+.uploadZone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.successBadge {
+  font-size: 0.75rem;
+  color: var(--color-success);
+  background: var(--color-success-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-xs);
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.tabActive {
+  background: var(--color-card);
+  color: var(--color-primary);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+
+.dropArea {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: var(--color-bg);
+}
+
+.dropArea:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-accent-light);
+}
+
+.hasFile {
+  border-style: solid;
+  border-color: var(--color-success);
+  background-color: var(--color-card);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-secondary);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+.description {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+.fileInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.fileName {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.fileSize {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.textAreaContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.textArea {
+  width: 100%;
+  min-height: 150px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+}
+
+.textArea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.textAction {
+  align-self: flex-end;
+}
