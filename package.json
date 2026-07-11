@@ -1,0 +1,35 @@
+{
+  "name": "negotiater",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@ai-sdk/groq": "^4.0.0",
+    "@ai-sdk/react": "^4.0.3",
+    "@react-pdf/renderer": "^4.5.1",
+    "ai": "^7.0.2",
+    "csv-parse": "^7.0.0",
+    "groq-sdk": "^1.3.0",
+    "lucide-react": "^1.21.0",
+    "next": "16.2.9",
+    "pdf2json": "^4.0.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.9.0",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "typescript": "^5"
+  }
+}
