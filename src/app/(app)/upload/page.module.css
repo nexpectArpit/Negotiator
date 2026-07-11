@@ -1,0 +1,70 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  font-size: 2.25rem;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.uploadSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-xl);
+}
+
+.sectionTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.errorCard {
+  background-color: var(--color-error-light);
+  border-color: rgba(239, 68, 68, 0.2);
+  text-align: center;
+}
+
+.errorText {
+  color: var(--color-error-dark);
+  font-weight: 600;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.analyzeButton {
+  min-width: 250px;
+}
