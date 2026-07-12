@@ -77,8 +77,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing strategy data' }, { status: 400 });
     }
 
+    const modelName = process.env.GROQ_REASONING_MODEL || 'llama-3.3-70b-versatile';
     const result = await generateText({
-      model: groq('llama-3.3-70b-versatile'),
+      model: groq(modelName),
       // @ts-ignore
       responseFormat: 'json',
       prompt: `You are an expert salary negotiation coach. Given the following negotiation strategy and target salary, generate a JSON response.

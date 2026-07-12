@@ -139,8 +139,15 @@ function extractJSON<T>(text: string): T {
 }
 
 export async function extractResumeData(resumeText: string): Promise<ExtractedResume> {
+  const maxLength = 15000;
+  if (resumeText.length > maxLength) {
+    console.warn(`[ai-extractor] Resume text truncated from ${resumeText.length} to ${maxLength} characters to prevent exceeding API token limits.`);
+  }
+  const truncatedText = resumeText.substring(0, maxLength);
+  const modelName = process.env.GROQ_EXTRACTION_MODEL || 'llama-3.1-8b-instant';
+
   const result = await generateText({
-    model: groq('llama-3.3-70b-versatile'),
+    model: groq(modelName),
     // @ts-ignore
     responseFormat: 'json',
     prompt: `Analyze the following resume and extract the structured data in JSON format.
@@ -164,7 +171,7 @@ export async function extractResumeData(resumeText: string): Promise<ExtractedRe
     Calculate the total years of experience as a number based on the roles listed.
 
     Resume Text:
-    ${resumeText}
+    ${truncatedText}
     `
   });
 
@@ -173,8 +180,15 @@ export async function extractResumeData(resumeText: string): Promise<ExtractedRe
 }
 
 export async function extractJobDescriptionData(jdText: string): Promise<ExtractedJobDescription> {
+  const maxLength = 15000;
+  if (jdText.length > maxLength) {
+    console.warn(`[ai-extractor] Job description text truncated from ${jdText.length} to ${maxLength} characters to prevent exceeding API token limits.`);
+  }
+  const truncatedText = jdText.substring(0, maxLength);
+  const modelName = process.env.GROQ_EXTRACTION_MODEL || 'llama-3.1-8b-instant';
+
   const result = await generateText({
-    model: groq('llama-3.3-70b-versatile'),
+    model: groq(modelName),
     // @ts-ignore
     responseFormat: 'json',
     prompt: `Analyze the following job description and extract the structured data in JSON format.
@@ -190,7 +204,7 @@ export async function extractJobDescriptionData(jdText: string): Promise<Extract
     }
 
     Job Description Text:
-    ${jdText}
+    ${truncatedText}
     `
   });
 
@@ -199,8 +213,15 @@ export async function extractJobDescriptionData(jdText: string): Promise<Extract
 }
 
 export async function extractTransactionsData(statementText: string): Promise<ExtractedTransactions> {
+  const maxLength = 25000;
+  if (statementText.length > maxLength) {
+    console.warn(`[ai-extractor] Bank statement text truncated from ${statementText.length} to ${maxLength} characters to prevent exceeding API token limits.`);
+  }
+  const truncatedText = statementText.substring(0, maxLength);
+  const modelName = process.env.GROQ_EXTRACTION_MODEL || 'llama-3.1-8b-instant';
+
   const result = await generateText({
-    model: groq('llama-3.3-70b-versatile'),
+    model: groq(modelName),
     // @ts-ignore
     responseFormat: 'json',
     prompt: `Analyze the following raw text extracted from a bank statement PDF and extract all valid financial transactions in JSON format.
@@ -220,7 +241,7 @@ export async function extractTransactionsData(statementText: string): Promise<Ex
     Ignore opening balances, closing balances, page numbers, headers, footers, and non-transaction text.
 
     Bank Statement Text:
-    ${statementText}
+    ${truncatedText}
     `
   });
 

@@ -49,7 +49,7 @@ export default function AboutPage() {
 
           <div className={styles.githubContainer}>
             <a
-              href="https://github.com/nexpectArpit/sal-negotiater.git"
+              href="https://github.com/nexpectArpit/Negotiator.git"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.githubLink}
